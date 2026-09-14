@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+.node_modules.lock
+
+# Environment / secrets
+.env
+.env.*
+.project_id
+.github_repo
+
+# Build, preview, cache
+.vercel/
+.output/
+.nitro/
+dist/
+build/
+.tanstack/
+.cache/
+*.tsbuildinfo
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Sandbox / local tooling
+.grok/
+AGENTS.md
+AGENTS.project.md
+
+# QA screenshots (not needed to run the site)
+screenshots/
+
+# Incoming attachments / original art zip
+attachments/
+
+# Generated dumps
+artifacts/
+scripts/__pycache__/
+**/__pycache__/
+*.pyc
+
+# WAV/FLAC generation masters — kept on disk, not published.
+# Runtime music is public/audio/*.mp3 (tracked).
+audio-masters/**
+!audio-masters/README.md
+
+# Full local backup zip (download artifact, not git)
+donbas-history-full-backup.zip

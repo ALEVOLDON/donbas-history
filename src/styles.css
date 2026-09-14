@@ -1,0 +1,334 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0c0b09;
+  --color-foreground: #f3ebe0;
+  --color-card: #141210;
+  --color-raised: #1c1915;
+  --color-muted: #9a8f7e;
+  --color-subtle: #6e665a;
+  --color-accent: #b08d57;
+  --color-accent-foreground: #1a140c;
+  --color-parchment: #e8dcc4;
+  --color-border: #2c2820;
+  --color-known: #7d9b72;
+  --color-inferred: #c4a574;
+  --color-unknown: #7a7368;
+
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", "Palatino Linotype", Palatino, serif;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+
+  --shadow-border: 0 0 0 1px color-mix(in oklab, var(--color-parchment) 10%, transparent);
+  --shadow-elev: 0 24px 60px -28px rgb(0 0 0 / 0.65);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  body {
+    min-height: 100dvh;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    font-family: var(--font-display);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-accent) 40%, transparent);
+    color: var(--color-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid color-mix(in oklab, var(--color-accent) 80%, white);
+    outline-offset: 3px;
+  }
+
+  img.vitrine {
+    outline: 1px solid color-mix(in oklab, var(--color-parchment) 12%, transparent);
+    outline-offset: -1px;
+  }
+}
+
+@layer components {
+  .glass {
+    background: color-mix(in oklab, var(--color-card) 86%, transparent);
+    backdrop-filter: blur(14px) saturate(1.05);
+    box-shadow: var(--shadow-border);
+  }
+
+  .panel {
+    background: color-mix(in oklab, var(--color-card) 94%, transparent);
+    backdrop-filter: blur(18px) saturate(1.04);
+    box-shadow: var(--shadow-border);
+  }
+
+  .hairline {
+    box-shadow: var(--shadow-border);
+  }
+
+  .display {
+    font-family: var(--font-display);
+  }
+
+  .label-caps {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    font-weight: 500;
+  }
+
+  .scrim-hero {
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--color-background) 52%, transparent) 0%,
+      color-mix(in oklab, var(--color-background) 6%, transparent) 40%,
+      color-mix(in oklab, var(--color-background) 88%, transparent) 100%
+    );
+  }
+
+  .scrim-stage {
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--color-background) 46%, transparent) 0%,
+      transparent 34%,
+      color-mix(in oklab, var(--color-background) 68%, transparent) 100%
+    );
+  }
+
+  .page-pad {
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .page-pad {
+      padding-inline: 3rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .page-pad {
+      padding-inline: 4.5rem;
+    }
+  }
+
+  .hotspot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .hotspot.is-side {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .hotspot-ring {
+    width: 12px;
+    height: 12px;
+    border-radius: 99px;
+    border: 1px solid var(--color-parchment);
+    background: color-mix(in oklab, var(--color-accent) 45%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-background) 50%, transparent);
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .hotspot:hover .hotspot-ring,
+  .hotspot:focus-visible .hotspot-ring,
+  .hotspot.is-on .hotspot-ring {
+    transform: scale(1.16);
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--color-accent) 26%, transparent);
+  }
+  .hotspot-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: var(--color-parchment);
+    white-space: nowrap;
+    opacity: 0.9;
+    text-shadow: 0 1px 14px rgb(0 0 0 / 0.7);
+  }
+  .hotspot-quiet .hotspot-label {
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+  .hotspot-quiet:hover .hotspot-label,
+  .hotspot-quiet:focus-visible .hotspot-label {
+    opacity: 0.9;
+  }
+
+  .kenburns {
+    animation: kenburns 36s ease-out forwards;
+  }
+
+  .era-strip {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--color-parchment) 28%, transparent) transparent;
+  }
+
+  /*
+    Clothing reconstructions: never crop.
+    The img box shrink-wraps the source, then max-width/max-height
+    scale it to fit the viewport. Works for 2:3 figures, 4:3 stills, 1:1.
+  */
+  .recon-figure {
+    background: var(--color-raised);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+  .recon-figure img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: min(64dvh, calc(100dvh - 15.5rem));
+    object-fit: contain;
+    object-position: center center;
+  }
+  @media (min-width: 1024px) {
+    .recon-figure img {
+      max-height: calc(100dvh - 7.25rem);
+    }
+  }
+
+  .recon-still {
+    background: var(--color-raised);
+  }
+  .recon-still img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: min(48vh, 26rem);
+    margin-inline: auto;
+    object-fit: contain;
+    object-position: center center;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.09) translate3d(-1%, 0.6%, 0);
+  }
+}
+
+.era-slider {
+  appearance: none;
+  height: 1px;
+  background: color-mix(in oklab, var(--color-parchment) 28%, transparent);
+  border-radius: 99px;
+  outline: none;
+}
+.era-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 99px;
+  background: var(--color-accent);
+  cursor: pointer;
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-accent) 22%, transparent);
+}
+.era-slider::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--color-accent);
+  cursor: pointer;
+}
+
+.grade-dawn {
+  filter: saturate(0.85) brightness(0.92) sepia(0.18);
+}
+.grade-morning {
+  filter: saturate(1.05) brightness(1.04);
+}
+.grade-day {
+  filter: none;
+}
+.grade-evening {
+  filter: saturate(1.1) sepia(0.22) brightness(0.82);
+}
+.grade-night {
+  filter: brightness(0.42) saturate(0.65) hue-rotate(12deg);
+}
+
+.era-hero {
+  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stagger-in > * {
+  opacity: 0;
+  animation: fade-up 640ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.stagger-in > *:nth-child(1) {
+  animation-delay: 40ms;
+}
+.stagger-in > *:nth-child(2) {
+  animation-delay: 110ms;
+}
+.stagger-in > *:nth-child(3) {
+  animation-delay: 180ms;
+}
+.stagger-in > *:nth-child(4) {
+  animation-delay: 250ms;
+}
+.stagger-in > *:nth-child(5) {
+  animation-delay: 320ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stagger-in > *,
+  .era-hero,
+  .kenburns {
+    animation: none !important;
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none !important;
+  }
+  .hotspot-ring {
+    transition: none;
+  }
+}
