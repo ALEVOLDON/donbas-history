@@ -6,7 +6,7 @@
 
 [![Version](https://img.shields.io/badge/version-v1.0.0-blue.svg?style=flat-square)](./package.json)
 [![Tests](https://img.shields.io/badge/tests-55%20passed%20%7C%20100%25-brightgreen.svg?style=flat-square)](./package.json)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue.svg?style=flat-square)](./tsconfig.json)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6.0-blue.svg?style=flat-square)](./tsconfig.json)
 [![React](https://img.shields.io/badge/React-19.0-61dafb.svg?style=flat-square)](./package.json)
 [![TanStack Start](https://img.shields.io/badge/TanStack-Start%20%26%20Router-ff4154.svg?style=flat-square)](https://tanstack.com/start)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4.0-38b2ac.svg?style=flat-square)](https://tailwindcss.com/)
