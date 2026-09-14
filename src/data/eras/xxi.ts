@@ -101,19 +101,19 @@ export const xxiEra: Era = {
       id: "xxi-badge", name: "Значок завода / шахты", period: "XX–XXI вв.",
       material: "Металл, эмаль", function: "Память индустрии",
       context: "Промышленность ещё работает и уже становится наследием.",
-      analogue: "Музеи и проходные", certainty: "known", image: `${img}/objects/gear.jpg`, cultureIds: ["urban"],
+      analogue: "Музеи и проходные", certainty: "known", image: `${img}/objects/badge.jpg`, cultureIds: ["urban"],
     },
     {
       id: "xxi-sun", name: "Подсолнух", period: "2000–2020",
       material: "Растение", function: "Поле на краю города",
       context: "Степь отодвинута застройкой, не уничтожена.", analogue: "Аграрный ландшафт",
-      certainty: "known", image: `${img}/objects/materials.jpg`, cultureIds: ["river"],
+      certainty: "known", image: `${img}/objects/sun.jpg`, cultureIds: ["river"],
     },
     {
       id: "xxi-ticket", name: "Билет маршрутки", period: "2000–2020",
       material: "Бумага", function: "Городской путь",
       context: "Маршрутка — наследница рельса 1900-го в быту многих дворов.",
-      analogue: "Городской транспорт", certainty: "inferred", image: `${img}/objects/materials.jpg`, cultureIds: ["urban"],
+      analogue: "Городской транспорт", certainty: "inferred", image: `${img}/objects/ticket.jpg`, cultureIds: ["urban"],
     },
     {
       id: "xxi-coal", name: "Уголь как память", period: "2000–2020",
@@ -125,7 +125,7 @@ export const xxiEra: Era = {
       id: "xxi-phone", name: "Кнопочный телефон", period: "начало 2000-х",
       material: "Пластик, металл", function: "Связь",
       context: "Смартфон приходит не сразу. Вещь быстро устаревает — поэтому в витрине осторожно, как маркер окна, не «вечный артефакт».",
-      analogue: "Бытовая электроника 2000-х", certainty: "known", image: `${img}/objects/insulator.jpg`, cultureIds: ["urban"],
+      analogue: "Бытовая электроника 2000-х", certainty: "known", image: `${img}/objects/phone.jpg`, cultureIds: ["urban"],
     },
   ],
   people: [
