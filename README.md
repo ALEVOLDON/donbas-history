@@ -85,6 +85,12 @@ Explore a continuous, richly documented timeline of 14 distinct periods:
 - In-app intelligent companion situated in the persistent bottom drawer.
 - Powered by **fuzzy phonetic matching** for error-tolerant searches (`"saltovo"`, `"scythians"`, `"bakhmut"`, `"mammoth"`, `"ognivo"`, `"strike"`), instantly answering questions and navigating to the relevant era.
 
+### 📜 6. Editorial Manifesto & Scientific Methodology (`/about`)
+- Longread manifesto: *“Do not narrate history — let the visitor enter it”* (12,000 years of regional continuity without breaks or ideological tropes).
+- Four tiers of scientific certainty (🟢 *Known*, 🟡 *Inferred*, 🟠 *Reconstruction*, ⚪ *Unknown*).
+- Acoustic architecture decoding the descending D Dorian Donets theme (**D–C–A–G–D**).
+- Archaeological heritage sites and pioneering researchers of the Seversky Donets basin.
+
 ---
 
 ## 🎧 Acoustic Landscape & Audio Engine

@@ -1,5 +1,25 @@
 {
   "name": "donbas-history",
+  "version": "1.0.0",
+  "description": "Interactive digital museum and acoustic time machine of the Seversky Donets and Donbas basin (12,000 BCE – Present)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ALEVOLDON/donbas-history.git"
+  },
+  "homepage": "https://github.com/ALEVOLDON/donbas-history#readme",
+  "keywords": [
+    "digital-museum",
+    "archaeology",
+    "history",
+    "donbas",
+    "seversky-donets",
+    "tanstack-start",
+    "tanstack-router",
+    "react-19",
+    "tailwind-v4",
+    "webaudio"
+  ],
   "private": true,
   "sideEffects": false,
   "type": "module",
