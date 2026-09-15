@@ -1,4 +1,5 @@
 import type { EraMusic } from "./types";
+import { assetUrl } from "@/lib/assets";
 import album from "./acestep-album.json";
 
 const DISCLAIMER = album.disclaimer;
@@ -30,7 +31,7 @@ function music(id: string): EraMusic {
   const e = eraOf(id);
   return {
     title: e.title,
-    audioUrl: `/audio/${e.file}.mp3`,
+    audioUrl: assetUrl(`/audio/${e.file}.mp3`),
     duration: ERA_DURATIONS[id] ?? 140,
     mood: e.mood,
     instruments: [...e.instruments],

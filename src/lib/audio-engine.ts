@@ -1,4 +1,5 @@
 import type { Era, EraSound } from "@/data/types";
+import { assetUrl } from "@/lib/assets";
 
 const MUSIC_BUS = 0.7;
 const AMB_BUS = 0.4;
@@ -162,10 +163,11 @@ class AudioEngine {
     });
   }
 
-  crossfadeTo(url: string, playing: boolean) {
+  crossfadeTo(rawUrl: string, playing: boolean) {
     this.ensure();
     const ctx = this.ctx;
-    if (!ctx || !url) return;
+    if (!ctx || !rawUrl) return;
+    const url = assetUrl(rawUrl);
     if (url === this.currentUrl) {
       const d = this.decks[this.active];
       if (!d || !ctx) return;

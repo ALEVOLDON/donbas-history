@@ -25,11 +25,14 @@ export function parseLocalePath(pathname: string): LocalePath {
   const clean = pathname || "/";
   const match = clean.match(/^\/(ru|en)(?=\/|$)/);
   if (!match) {
-    return { locale: DEFAULT_LOCALE, pathname: clean === "" ? "/" : clean, hadPrefix: false };
+    const raw = clean === "" ? "/" : clean;
+    const normalized = raw.length > 1 && raw.endsWith("/") ? raw.slice(0, -1) : raw;
+    return { locale: DEFAULT_LOCALE, pathname: normalized, hadPrefix: false };
   }
   const locale = match[1] as Locale;
   const rest = clean.slice(match[0].length) || "/";
-  return { locale, pathname: rest, hadPrefix: true };
+  const normalized = rest.length > 1 && rest.endsWith("/") ? rest.slice(0, -1) : rest;
+  return { locale, pathname: normalized, hadPrefix: true };
 }
 
 export function withLocalePrefix(pathname: string, locale: Locale): string {

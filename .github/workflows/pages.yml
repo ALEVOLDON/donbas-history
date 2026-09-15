@@ -49,6 +49,8 @@ jobs:
           find dist-pages -type f \( -name "*.html" -o -name "*.js" \) -exec sed -i "s|\"/audio/|\"/$REPO_NAME/audio/|g" {} +
           find dist-pages -type f \( -name "*.html" -o -name "*.js" \) -exec sed -i "s|\"/favicon.svg\"|\"/$REPO_NAME/favicon.svg\"|g" {} +
           find dist-pages -type f \( -name "*.html" -o -name "*.js" \) -exec sed -i "s|\"/__grok/|\"/$REPO_NAME/__grok/|g" {} +
+          find dist-pages -type f \( -name "*.html" -o -name "*.js" \) -exec sed -i "s|href=\"/__grok/|href=\"/$REPO_NAME/__grok/|g" {} +
+          find dist-pages -type f \( -name "*.html" -o -name "*.js" \) -exec sed -i "s|href=\"/favicon.svg\"|href=\"/$REPO_NAME/favicon.svg\"|g" {} +
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

@@ -1,4 +1,5 @@
 import type { Artifact, ClothingItem, Era, Person, TimelineEra } from "../types";
+import { assetUrl } from "@/lib/assets";
 import { bronzeEra } from "./bronze";
 import { cossackEra } from "./cossack";
 import { cumanEra } from "./cuman";
@@ -14,7 +15,53 @@ import { scythianEra } from "./scythian";
 import { todayEra } from "./today";
 import { xxiEra } from "./xxi";
 
-export const ERAS: Era[] = [
+function normalizeEraAssets(era: Era): Era {
+  return {
+    ...era,
+    heroImage: assetUrl(era.heroImage),
+    worldImage: assetUrl(era.worldImage),
+    mapImage: assetUrl(era.mapImage),
+    materialsImage: assetUrl(era.materialsImage),
+    footwearImage: era.footwearImage ? assetUrl(era.footwearImage) : undefined,
+    headwearImage: era.headwearImage ? assetUrl(era.headwearImage) : undefined,
+    artifactsPlate: assetUrl(era.artifactsPlate),
+    music: era.music
+      ? { ...era.music, audioUrl: assetUrl(era.music.audioUrl) }
+      : era.music,
+    clothing: era.clothing.map((c) => ({
+      ...c,
+      image: c.image ? assetUrl(c.image) : undefined,
+    })),
+    artifacts: era.artifacts.map((a) => ({
+      ...a,
+      image: assetUrl(a.image),
+    })),
+    people: era.people.map((p) => ({
+      ...p,
+      portrait: assetUrl(p.portrait),
+    })),
+    buildings: era.buildings.map((b) => ({
+      ...b,
+      image: assetUrl(b.image),
+    })),
+    dayPhases: era.dayPhases.map((d) => ({
+      ...d,
+      image: assetUrl(d.image),
+    })),
+    materials: era.materials.map((m) => ({
+      ...m,
+      image: assetUrl(m.image),
+    })),
+    nature: era.nature
+      ? era.nature.map((n) => ({
+          ...n,
+          image: n.image ? assetUrl(n.image) : undefined,
+        }))
+      : [],
+  };
+}
+
+const RAW_ERAS: Era[] = [
   paleoEra,
   neoEra,
   bronzeEra,
@@ -31,12 +78,14 @@ export const ERAS: Era[] = [
   todayEra,
 ];
 
+export const ERAS: Era[] = RAW_ERAS.map(normalizeEraAssets);
+
 export const DEFAULT_ERA_ID = "era-800";
 
-export const MODERN_MAP = "/images/modern-map.jpg";
+export const MODERN_MAP = assetUrl("/images/modern-map.jpg");
 
 export function getEra(id: string): Era {
-  return ERAS.find((e) => e.id === id) ?? ERAS.find((e) => e.id === DEFAULT_ERA_ID) ?? saltovoEra;
+  return ERAS.find((e) => e.id === id) ?? ERAS.find((e) => e.id === DEFAULT_ERA_ID) ?? ERAS[5];
 }
 
 export const timeline: TimelineEra[] = ERAS.map((e) => ({

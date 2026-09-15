@@ -7,6 +7,7 @@ import { localizeEra } from "@/i18n/eras";
 import { getLocale } from "@/i18n/runtime";
 import { getUi } from "@/i18n/ui";
 import { htmlLang } from "@/i18n/locale";
+import { assetUrl } from "@/lib/assets";
 import appCss from "../styles.css?url";
 
 export const Route = createRootRoute({
@@ -24,10 +25,10 @@ export const Route = createRootRoute({
         { name: "theme-color", content: "#0c0b09" },
       ],
       links: [
-        { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+        { rel: "icon", type: "image/svg+xml", href: assetUrl("/favicon.svg") },
         { rel: "stylesheet", href: appCss },
-        { rel: "manifest", href: "/__grok/manifest.webmanifest" },
-        { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
+        { rel: "manifest", href: assetUrl("/__grok/manifest.webmanifest") },
+        { rel: "apple-touch-icon", href: assetUrl("/__grok/icon-180.png") },
         { rel: "preconnect", href: "https://fonts.googleapis.com" },
         { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
         {

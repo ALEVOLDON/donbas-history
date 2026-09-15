@@ -8,7 +8,7 @@ const BASE = (import.meta.env.BASE_URL || "/").replace(/\/+$/, "");
 
 function stripBase(pathname: string): string {
   if (!BASE || BASE === "/") return pathname;
-  if (pathname === BASE) return "/";
+  if (pathname === BASE || pathname === `${BASE}/`) return "/";
   if (pathname.startsWith(`${BASE}/`)) {
     return pathname.slice(BASE.length) || "/";
   }
@@ -25,7 +25,7 @@ export function getRouter() {
         const stripped = stripBase(url.pathname);
         const parsed = parseLocalePath(stripped);
         syncLocaleFromPublicPath(stripped);
-        if (!parsed.hadPrefix) return url;
+        if (!parsed.hadPrefix && parsed.pathname === url.pathname) return url;
         const next = new URL(url);
         next.pathname = parsed.pathname;
         return next;
