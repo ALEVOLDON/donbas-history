@@ -7,6 +7,7 @@ import { routeTree } from "./routeTree.gen";
 export function getRouter() {
   return createRouter({
     routeTree,
+    basepath: import.meta.env.BASE_URL || "/",
     defaultErrorComponent: AppErrorComponent,
     rewrite: {
       input: ({ url }) => {

@@ -6,6 +6,7 @@
 
 [![English](https://img.shields.io/badge/Language-English-blue?style=for-the-badge)](./README.md)
 [![Русский](https://img.shields.io/badge/Язык-Русский-lightgrey?style=for-the-badge)](./README.ru.md)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-success?style=for-the-badge&logo=github)](https://alevoldon.github.io/donbas-history/)
 
 <br/>
 
