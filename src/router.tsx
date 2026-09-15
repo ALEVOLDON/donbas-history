@@ -4,6 +4,17 @@ import { parseLocalePath, withLocalePrefix } from "@/i18n/locale";
 import { getLocale, syncLocaleFromPublicPath } from "@/i18n/runtime";
 import { routeTree } from "./routeTree.gen";
 
+const BASE = (import.meta.env.BASE_URL || "/").replace(/\/+$/, "");
+
+function stripBase(pathname: string): string {
+  if (!BASE || BASE === "/") return pathname;
+  if (pathname === BASE) return "/";
+  if (pathname.startsWith(`${BASE}/`)) {
+    return pathname.slice(BASE.length) || "/";
+  }
+  return pathname;
+}
+
 export function getRouter() {
   return createRouter({
     routeTree,
@@ -11,19 +22,22 @@ export function getRouter() {
     defaultErrorComponent: AppErrorComponent,
     rewrite: {
       input: ({ url }) => {
-        const parsed = parseLocalePath(url.pathname);
-        syncLocaleFromPublicPath(url.pathname);
+        const stripped = stripBase(url.pathname);
+        const parsed = parseLocalePath(stripped);
+        syncLocaleFromPublicPath(stripped);
         if (!parsed.hadPrefix) return url;
         const next = new URL(url);
-        next.pathname = parsed.pathname;
+        next.pathname = BASE ? `${BASE}${parsed.pathname}` : parsed.pathname;
         return next;
       },
       output: ({ url }) => {
+        const stripped = stripBase(url.pathname);
         const locale = getLocale();
-        const parsed = parseLocalePath(url.pathname);
+        const parsed = parseLocalePath(stripped);
         if (parsed.hadPrefix && parsed.locale === locale) return url;
         const next = new URL(url);
-        next.pathname = withLocalePrefix(parsed.pathname, locale);
+        const localized = withLocalePrefix(parsed.pathname, locale);
+        next.pathname = BASE ? `${BASE}${localized}` : localized;
         return next;
       },
     },
