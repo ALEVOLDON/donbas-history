@@ -10,6 +10,7 @@ import {
   Volume2,
   VolumeX,
   Gem,
+  BookOpen,
 } from "lucide-react";
 import { ERAS } from "@/data/eras";
 import { useEra } from "@/data/use-era";
@@ -36,6 +37,7 @@ const NAV = [
   { to: "/map", key: "map" as const, icon: Map },
   { to: "/time", key: "time" as const, icon: Clock3 },
   { to: "/voices", key: "voices" as const, icon: Mic },
+  { to: "/about", key: "about" as const, icon: BookOpen },
 ] as const;
 
 export function Shell({ children }: { children: ReactNode }) {

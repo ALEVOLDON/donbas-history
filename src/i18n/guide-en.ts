@@ -19,6 +19,11 @@ export function answerGuideEn(question: string, era?: Era): string {
   const title = era?.title ?? "Seversky Donets";
   const t = getUi("en");
 
+  // 0. About project questions
+  if (includesAny(q, ["about", "how this museum works", "digital museum", "mission", "purpose", "manifesto"])) {
+    return "The Living History digital museum covers 12,000 years of continuous regional history across 14 chronological eras (from Late Palaeolithic hunters to industrial transformation and the 21st century). It is built upon strict academic methodology with 4 levels of scientific certainty, an interactive acoustic soundscape (the descending D Dorian Donets theme), and verified archaeological sites. You can explore the full manifesto, era timeline, and scholarship on the dedicated “About” page (/about).";
+  }
+
   // 1. Music & Sound questions
   if (includesAny(q, ["music", "song", "sound", "track", "soundtrack", "melody", "tune", "instrument", "score"])) {
     if (era?.music) {

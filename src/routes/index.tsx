@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { JourneyButton } from "@/components/era-journey";
 import { TimelineBar } from "@/components/timeline-bar";
@@ -49,6 +50,13 @@ function Home() {
                 <Button>{t.enterWorld}</Button>
               </Link>
               <JourneyButton />
+              <Link
+                to="/about"
+                className="inline-flex h-11 items-center gap-2 rounded-md border border-border/80 bg-raised/50 px-4 py-2 text-sm text-parchment/80 transition-colors hover:border-accent hover:bg-raised hover:text-parchment"
+              >
+                <BookOpen className="size-4 text-accent" />
+                <span>{t.aboutProjectTeaser}</span>
+              </Link>
             </div>
             <p className="mt-4 max-w-md text-sm text-parchment/60">{t.journeyHint}</p>
           </div>
@@ -158,6 +166,21 @@ function Home() {
           {era.quote}
         </blockquote>
         <SourcesBlock sources={era.sources} />
+      </section>
+
+      <section className="page-pad pb-28">
+        <div className="rounded-xl border border-border/70 bg-card/60 p-8 md:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="max-w-2xl">
+            <p className="text-xs uppercase tracking-widest text-accent">{t.aboutKicker}</p>
+            <h3 className="display mt-2 text-2xl md:text-4xl text-parchment">{t.aboutBannerTitle}</h3>
+            <p className="mt-3 text-sm text-muted leading-relaxed">{t.aboutBannerDesc}</p>
+          </div>
+          <Link to="/about">
+            <Button variant="ghost" className="border-accent/60 text-parchment hover:border-accent hover:bg-raised whitespace-nowrap">
+              {t.aboutBannerButton}
+            </Button>
+          </Link>
+        </div>
       </section>
     </div>
   );

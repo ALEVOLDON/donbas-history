@@ -14,7 +14,15 @@ export type UiDict = {
     map: string;
     time: string;
     voices: string;
+    about: string;
   };
+  aboutKicker: string;
+  aboutTitle: string;
+  aboutLead: string;
+  aboutProjectTeaser: string;
+  aboutBannerTitle: string;
+  aboutBannerDesc: string;
+  aboutBannerButton: string;
   noSeparateImage: string;
   reconstructionNote: string;
   figureNote: string;
@@ -171,7 +179,17 @@ const ru: UiDict = {
     map: "Карта",
     time: "Время",
     voices: "Голоса",
+    about: "О проекте",
   },
+  aboutKicker: "О проекте · Научно-популярный портал",
+  aboutTitle: "Живая история Донбасса",
+  aboutLead:
+    "Цифровой музей и интерактивная хроника бассейна Северского Донца: 14 эпох, 12 000 лет непрерывной жизни, подлинная археология и честная реконструкция без мифов.",
+  aboutProjectTeaser: "О проекте",
+  aboutBannerTitle: "Как устроен цифровой музей?",
+  aboutBannerDesc:
+    "Узнайте о научной методологии 4 уровней достоверности, уникальной музыкальной ДНК 14 эпох и археологических источниках проекта.",
+  aboutBannerButton: "Читать манифест проекта",
   noSeparateImage: "Нет отдельного кадра",
   reconstructionNote:
     "Это визуальная реконструкция типа, не фотография конкретного музейного номера.",
@@ -354,7 +372,17 @@ const en: UiDict = {
     map: "Map",
     time: "Time",
     voices: "Voices",
+    about: "About",
   },
+  aboutKicker: "About the Project · Educational Portal",
+  aboutTitle: "Living History of Donbas",
+  aboutLead:
+    "A digital museum and interactive chronicle of the Seversky Donets basin: 14 eras, 12,000 years of continuous life, authentic archaeology, and research-backed reconstruction without myth.",
+  aboutProjectTeaser: "About Project",
+  aboutBannerTitle: "How is this digital museum built?",
+  aboutBannerDesc:
+    "Explore our 4-tier scientific certainty methodology, acoustic soundscapes across 14 eras, and archaeological source material.",
+  aboutBannerButton: "Read the project manifesto",
   noSeparateImage: "No separate still",
   reconstructionNote:
     "This is a visual reconstruction of a type, not a photograph of a specific museum inventory number.",

@@ -9,6 +9,7 @@ export function guidePrompts(era: Era, locale: Locale = "ru"): string[] {
   const person = era.people[0]?.name;
   if (locale === "en") {
     return [
+      "About this digital museum project?",
       "What did an ordinary day look like?",
       "What was clothing made of?",
       "What language did they speak?",
@@ -20,6 +21,7 @@ export function guidePrompts(era: Era, locale: Locale = "ru"): string[] {
     ];
   }
   return [
+    "О проекте: как устроен этот цифровой музей?",
     "Как выглядел обычный день?",
     "Из чего делали одежду?",
     "На каком языке говорили?",
@@ -32,6 +34,7 @@ export function guidePrompts(era: Era, locale: Locale = "ru"): string[] {
 }
 
 export const GUIDE_PROMPTS = [
+  "О проекте: как устроен этот цифровой музей?",
   "Как выглядел обычный день этого человека?",
   "Из чего шили одежду?",
   "На каком языке говорили?",
@@ -59,6 +62,11 @@ export function answerGuide(question: string, era?: Era, locale: Locale = "ru"):
   const date = era?.date ?? "~800 н.э.";
   const title = era?.title ?? "Северский Донец";
   const t = getUi("ru");
+
+  // 0. About Project questions
+  if (includesAny(q, ["о проекте", "как устроен", "цифров", "музей", "мисси", "зачем этот сайт", "манифест"])) {
+    return "Цифровой музей «Живая история: Северский Донец и степь» охватывает 12 000 лет непрерывной истории региона в 14 хронологических эпохах (от охотников палеолита Амвросиевки до индустриализации и XXI века). Проект построен на строгом академическом методе с разделением 4 уровней достоверности, интерактивном звуковом ландшафте (дорийский мотив Донца) и верифицированных археологических памятниках. Подробный манифест, хронологию и источниковедение вы можете изучить на странице «О проекте» (/about).";
+  }
 
   // 1. Music & Audio questions
   if (includesAny(q, ["музык", "мелод", "песн", "звук", "трек", "саунд", "инструмент", "партитур"])) {
