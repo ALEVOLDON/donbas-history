@@ -27,7 +27,7 @@ export function getRouter() {
         syncLocaleFromPublicPath(stripped);
         if (!parsed.hadPrefix) return url;
         const next = new URL(url);
-        next.pathname = BASE ? `${BASE}${parsed.pathname}` : parsed.pathname;
+        next.pathname = parsed.pathname;
         return next;
       },
       output: ({ url }) => {
@@ -36,8 +36,7 @@ export function getRouter() {
         const parsed = parseLocalePath(stripped);
         if (parsed.hadPrefix && parsed.locale === locale) return url;
         const next = new URL(url);
-        const localized = withLocalePrefix(parsed.pathname, locale);
-        next.pathname = BASE ? `${BASE}${localized}` : localized;
+        next.pathname = withLocalePrefix(parsed.pathname, locale);
         return next;
       },
     },
