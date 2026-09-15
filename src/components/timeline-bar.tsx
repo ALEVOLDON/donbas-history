@@ -61,14 +61,14 @@ export function TimelineBar({
                 data-active={active ? "true" : "false"}
                 onClick={() => setEra(item.id)}
                 className={cn(
-                  "flex min-h-11 min-w-[4.75rem] flex-col items-center justify-end px-3 py-1",
+                  "flex min-h-11 min-w-[5.25rem] flex-col items-center justify-end px-3 py-1 whitespace-nowrap",
                   "transition-colors duration-200",
                   active ? "text-parchment" : "text-subtle hover:text-muted",
                 )}
               >
                 <span
                   className={cn(
-                    "display leading-none tabular-nums",
+                    "display leading-none tabular-nums whitespace-nowrap",
                     active ? "text-[1.35rem]" : "text-[0.95rem]",
                   )}
                 >

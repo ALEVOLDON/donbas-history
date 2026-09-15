@@ -70,10 +70,10 @@ function ArtifactPage() {
         )}
         <Link
           to="/artifacts"
-          className="absolute left-4 top-24 z-10 inline-flex h-11 items-center gap-2 text-sm text-parchment"
+          className="absolute left-4 top-20 z-10 inline-flex h-10 items-center gap-2 rounded-full border border-border/80 bg-background/80 px-3.5 text-xs font-medium text-parchment backdrop-blur-md transition-colors hover:bg-background"
         >
-          <ArrowLeft className="size-4" />
-          {t.collection}
+          <ArrowLeft className="size-3.5" />
+          <span>{t.collection}</span>
         </Link>
       </div>
       <article className="page-pad py-10 lg:pt-28">

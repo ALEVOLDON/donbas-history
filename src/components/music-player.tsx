@@ -52,8 +52,8 @@ export function MusicPlayer() {
     <div
       ref={panelRef}
       className={cn(
-        "fixed z-40 left-4",
-        home ? "bottom-24 lg:bottom-28" : "bottom-24 md:bottom-8",
+        "fixed z-40 left-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] md:bottom-8",
+        home && "lg:bottom-28",
       )}
     >
       {open && (

@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   Clock3,
@@ -55,6 +55,17 @@ export function Shell({ children }: { children: ReactNode }) {
   const t = useT();
   const locale = useLocale();
   const navigate = useNavigate();
+  const mobileNavRef = useRef<HTMLUListElement>(null);
+
+  useEffect(() => {
+    const list = mobileNavRef.current;
+    if (!list) return;
+    const activeEl = list.querySelector<HTMLElement>("[data-active='true']");
+    if (activeEl) {
+      const left = activeEl.offsetLeft - list.clientWidth / 2 + activeEl.offsetWidth / 2;
+      list.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+    }
+  }, [pathname]);
 
   useEffect(() => {
     try {
@@ -190,27 +201,33 @@ export function Shell({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <main className="pb-[calc(4.25rem+env(safe-area-inset-bottom))] lg:pb-0">{children}</main>
+      <main className="pb-[calc(4.75rem+env(safe-area-inset-bottom))] lg:pb-0">{children}</main>
 
       <nav
-        className="lg:hidden fixed inset-x-0 bottom-0 z-30 border-t border-border bg-[color-mix(in_oklab,var(--color-background)_94%,transparent)] backdrop-blur-md pb-[env(safe-area-inset-bottom)]"
+        className="lg:hidden fixed inset-x-0 bottom-0 z-30 border-t border-border/80 bg-[color-mix(in_oklab,var(--color-background)_94%,transparent)] backdrop-blur-md pb-[env(safe-area-inset-bottom)]"
         aria-label={t.navAria}
       >
-        <ul className="grid grid-cols-7">
+        <ul
+          ref={mobileNavRef}
+          className="flex items-center overflow-x-auto no-scrollbar scroll-smooth px-2 py-1 gap-1"
+        >
           {NAV.map((item) => {
             const Icon = item.icon;
             const active = pathname === item.to || pathname.startsWith(`${item.to}/`);
             return (
-              <li key={item.to}>
+              <li key={item.to} className="shrink-0">
                 <Link
                   to={item.to}
+                  data-active={active ? "true" : "false"}
                   className={cn(
-                    "flex flex-col items-center justify-center gap-1 h-16 text-[0.62rem] font-medium tracking-wide",
-                    active ? "text-parchment" : "text-subtle",
+                    "flex flex-col items-center justify-center gap-1 min-w-[3.85rem] px-2 h-14 text-[0.65rem] font-medium tracking-wide rounded-md transition-colors whitespace-nowrap",
+                    active
+                      ? "text-parchment bg-parchment/12"
+                      : "text-muted hover:text-parchment",
                   )}
                 >
                   <Icon className="size-4" strokeWidth={active ? 2 : 1.6} />
-                  {t.nav[item.key]}
+                  <span>{t.nav[item.key]}</span>
                 </Link>
               </li>
             );

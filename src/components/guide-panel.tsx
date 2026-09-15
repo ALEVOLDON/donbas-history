@@ -17,7 +17,7 @@ export function GuideFab() {
       onClick={() => setOpen(!open)}
       className={cn(
         "fixed z-40 size-12 rounded-full inline-flex items-center justify-center",
-        "right-4 bottom-24 md:bottom-8 md:right-8",
+        "right-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] md:bottom-8 md:right-8",
         "bg-parchment text-accent-foreground hover:bg-foreground",
         "shadow-elev",
       )}

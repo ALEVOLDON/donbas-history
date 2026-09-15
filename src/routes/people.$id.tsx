@@ -97,19 +97,19 @@ function PersonPage() {
         />
         <Link
           to="/people"
-          className="absolute left-4 top-24 z-20 inline-flex h-11 items-center gap-2 text-sm text-parchment"
+          className="absolute left-4 top-20 z-20 inline-flex h-10 items-center gap-2 rounded-full border border-border/80 bg-background/80 px-3.5 text-xs font-medium text-parchment backdrop-blur-md transition-colors hover:bg-background"
         >
-          <ArrowLeft className="size-4" />
-          {t.nav.people}
+          <ArrowLeft className="size-3.5" />
+          <span>{t.nav.people}</span>
         </Link>
         <Button
           variant="ghost"
-          size="md"
-          className="absolute right-4 top-24 z-20"
+          size="sm"
+          className="absolute right-4 top-20 z-20 h-10 rounded-full border border-border/80 bg-background/80 px-3.5 text-xs font-medium text-parchment backdrop-blur-md transition-colors hover:bg-background"
           onClick={() => setInspect((v) => !v)}
         >
-          <Scan className="size-4" />
-          {inspect ? t.hidePoints : t.inspect}
+          <Scan className="size-3.5" />
+          <span>{inspect ? t.hidePoints : t.inspect}</span>
         </Button>
         <p className="absolute bottom-4 left-4 z-20 text-xs tracking-wide text-muted">
           {t.dragZoom}
