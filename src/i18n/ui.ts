@@ -36,6 +36,8 @@ export type UiDict = {
   evidenceUnknownBody: (name: string) => string;
   journey: string;
   journeyStop: string;
+  journeyPause: string;
+  journeyResume: string;
   journeyHint: string;
   hearModern: string;
   voicesReadLead: string;
@@ -126,6 +128,11 @@ export type UiDict = {
   guidePlaceholder: string;
   guideGreeting: (title: string, date: string, period: string) => string;
   timelineAria: string;
+  swipeHint: string;
+  prevEra: string;
+  nextEra: string;
+  earliestEra: string;
+  latestEra: string;
   errorTitle: string;
   errorFallback: string;
   certainty: {
@@ -206,6 +213,8 @@ const ru: UiDict = {
     `Кому принадлежал предмет «${name}», как точно выглядел в быту и какой у него был цвет — неизвестно. Это не инвентарный номер музея.`,
   journey: "12 000 лет",
   journeyStop: "Остановить",
+  journeyPause: "Пауза",
+  journeyResume: "Продолжить",
   journeyHint: "Шкала идёт сама. Звук лучше включить заранее.",
   hearModern: "Прочитать современным голосом",
   voicesReadLead:
@@ -300,6 +309,11 @@ const ru: UiDict = {
   guideGreeting: (title, date, period) =>
     `Сейчас открыт эпизод «${title} · ${date}». ${period}. Это справочник по досье, не живой историк и не нейросеть. Спросите про день, одежду, язык. Если в досье нет — так и скажу.`,
   timelineAria: "Временная шкала",
+  swipeHint: "Свайп для смены эпохи",
+  prevEra: "Предыдущая эпоха",
+  nextEra: "Следующая эпоха",
+  earliestEra: "Это самая ранняя эпоха",
+  latestEra: "Это современная эпоха",
   errorTitle: "Что-то пошло не так",
   errorFallback: "Неожиданная ошибка. Попробуйте обновить страницу.",
   certainty: {
@@ -400,6 +414,8 @@ const en: UiDict = {
     `Who owned “${name}”, how it looked in daily use, and what colour it was are unknown. This is not a museum inventory number.`,
   journey: "12,000 years",
   journeyStop: "Stop",
+  journeyPause: "Pause",
+  journeyResume: "Resume",
   journeyHint: "The timeline walks by itself. Turn sound on first if you want the score.",
   hearModern: "Read in a modern voice",
   voicesReadLead:
@@ -494,6 +510,11 @@ const en: UiDict = {
   guideGreeting: (title, date, period) =>
     `The episode “${title} · ${date}” is open. ${period}. This is a dossier lookup, not a living historian and not a neural net. Ask about the day, clothing, language. If the dossier has nothing, I will say so.`,
   timelineAria: "Timeline",
+  swipeHint: "Swipe to change era",
+  prevEra: "Previous era",
+  nextEra: "Next era",
+  earliestEra: "This is the earliest era",
+  latestEra: "This is the latest era",
   errorTitle: "Something went wrong",
   errorFallback: "An unexpected error occurred. Try reloading the page.",
   certainty: {

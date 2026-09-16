@@ -22,6 +22,7 @@ import { EraPicker } from "@/components/era-picker";
 import { GuideFab, GuidePanel } from "@/components/guide-panel";
 import { MusicPlayer } from "@/components/music-player";
 import { EraJourney } from "@/components/era-journey";
+import { MobileEraSwipeController } from "@/components/mobile-era-swipe";
 import { LangSwitcher } from "@/components/lang-switcher";
 import { cn } from "@/lib/utils";
 import { parseLocalePath, readStoredLocale, useT } from "@/i18n";
@@ -139,6 +140,7 @@ export function Shell({ children }: { children: ReactNode }) {
     <div className="min-h-dvh bg-background text-foreground">
       <EraAudio />
       <EraTransition />
+      <MobileEraSwipeController />
       <MusicPlayer />
       <EraJourney />
       <header

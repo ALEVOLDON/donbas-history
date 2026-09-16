@@ -3,6 +3,7 @@ import { BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { JourneyButton } from "@/components/era-journey";
 import { TimelineBar } from "@/components/timeline-bar";
+import { MobileHeroEraBar } from "@/components/mobile-era-swipe";
 import { FactList } from "@/components/certainty";
 import { SourcesBlock } from "@/components/sources-block";
 import { useEra } from "@/data/use-era";
@@ -59,6 +60,7 @@ function Home() {
               </Link>
             </div>
             <p className="mt-4 max-w-md text-sm text-parchment/60">{t.journeyHint}</p>
+            <MobileHeroEraBar />
           </div>
         </div>
 
