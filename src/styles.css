@@ -318,6 +318,19 @@
   animation-delay: 320ms;
 }
 
+@keyframes journey-progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.journey-bar {
+  animation: journey-progress linear forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .stagger-in > *,
   .era-hero,
