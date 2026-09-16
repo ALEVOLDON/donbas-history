@@ -54,26 +54,35 @@ Explore a continuous, richly documented timeline of 14 distinct periods:
 | **10** | **Industrial Boom** | ~1870 – 1914 CE | John Hughes metallurgy works in Yuzovka, Kalmius coal mines | Wolf safety mine lamp, 1890s iron rail fragment, forged mine key |
 | **11** | **Early 20th Century** | ~1917 – 1950 CE | Rapid industrialization, miners' production records, wartime defense & rebuilding | Pneumatic jackhammer, 1930s miner helmet, socialist competition badge |
 | **12** | **Flourishing Industry** | ~1950 – 1991 CE | Coal flagship of the nation, City of a Million Roses, scientific institutes | Brass Miner's Glory badge, blast-proof telephone, geological core |
-| **13** | **Turn of the Millennium** | ~1991 – 2014 CE | Post-Soviet transition, spoil tip (terrikon) trails, sports capital | Metro token & transit pass, polished anthracite coal specimen |
-| **14** | **Donbas Today & Tomorrow** | 2014 – 2026+ CE | Contemporary history, resilience of industrial nodes, digital heritage memory | Annealed industrial glass fragment, geodetic survey marker |
+| **13** | **Cities of the Donets** | 2000 – 2020 CE | Turn-of-the-century urban life, mining dynasty culture, CD era, bustling market commerce | Nokia push-button phone, music album CD, football fan scarf, tram pass, Miner's Glory badge |
+| **14** | **Donbas Today** | 2020s – Present | Contemporary digital pulse, Seversky Donets ecology, modern waterfront quarters, tech generation | Smartphone with GPS, high-capacity power bank, urban travel tumbler, eagle feather, flint pebble, museum coal |
 
 ---
 
 ## ✨ Key Features
 
-### 🏛️ 1. Archaeological Vitrine (`/artifacts`)
+### 📱 1. Mobile Touch Gestures & Era Swipe
+- **Fluid Touch Navigation:** Full-screen horizontal swipe gestures allowing users on mobile and touch devices to glide smoothly between all 14 historical eras.
+- **Haptic & Visual Feedback:** Native haptic vibration (`navigator.vibrate`) on era transition, floating direction HUD badge, and dedicated first-screen quick-switcher controls (`← [Previous]`, `[Next] →`).
+- **Edge-Guard Protection:** Intelligent gesture filtering prevents conflict with native iOS Safari / Android Chrome edge navigation and horizontal carousels.
+
+### 🧭 2. 12,000-Year Cinematic Auto-Journey (`12 000 лет`)
+- **Automated Epoch Exploration:** Time-travels through 12 millennia at a meditative 6-second step interval, synchronizing ambient acoustics and soundtrack transitions.
+- **Full Playback Deck:** Real-time golden progress bar indicator, play/pause toggle, previous/next controls, and seamless pickup from whichever era is currently active.
+
+### 🏛️ 3. Archaeological Vitrine (`/artifacts`)
 - **100% Dedicated Visuals:** Zero generic placeholders or blank silhouettes — each artifact is presented with detailed macro-photographic reconstructions.
 - **Epistemic Certainty Layers:** Badges display scientific classification (*Confirmed Artifact*, *Scientific Reconstruction*, or *Contextual Hypothesis*) alongside stratigraphic layer notes.
 
-### 👥 2. Inhabitants & Historical Attire (`/people`, `/clothing`)
-- Realistic character reconstructions representing diverse social strata, ethnicities, and trades across each period (hunters, warriors, potters, salt boilers, mining engineers).
-- Interactive layered costume breakdown detailing ancestral materials (homespun flax, hand-forged iron, morocco leather, fulled wool, industrial canvas).
+### 👥 4. Inhabitants & Historical Attire (`/people`, `/clothing`)
+- Realistic character reconstructions representing diverse social strata, ethnicities, and trades across each period (hunters, warriors, potters, salt boilers, mining engineers, modern ecologists).
+- Interactive layered costume breakdown detailing ancestral materials (homespun flax, hand-forged iron, morocco leather, fulled wool, industrial canvas, modern outdoor technical wear).
 
-### 🗺️ 3. Interactive Geography & World Viewer (`/map`, `/world`)
+### 🗺️ 5. Interactive Geography & World Viewer (`/map`, `/world`)
 - Spatial positioning of archaeological monuments: from Stone Age chalk caves to 18th-century salt pits and 20th-century steelworks.
 - Interactive Points of Interest (hotspots) containing micro-historical vignettes and historical records.
 
-### 🗣️ 4. Reconstructed Ancient Phonetics (`/voices`)
+### 🗣️ 6. Reconstructed Ancient Phonetics (`/voices`)
 - Acoustic reconstructions of the historical languages of the Donets corridor:
   - **Alanic (Northeastern Iranian)** — ancestral to Modern Ossetian;
   - **Old East Slavic** — the medieval language of Rus' chronicle warriors;
@@ -82,11 +91,11 @@ Explore a continuous, richly documented timeline of 14 distinct periods:
   - **Cossack dialect (Gutor)** — historic regional speech of Don Cossacks.
 - Interactive audio player featuring International Phonetic Alphabet (**IPA**) transcriptions, contextual translations, and browser speech synthesis.
 
-### 🤖 5. Contextual Archaeological Guide
+### 🤖 7. Contextual Archaeological Guide
 - In-app intelligent companion situated in the persistent bottom drawer.
 - Powered by **fuzzy phonetic matching** for error-tolerant searches (`"saltovo"`, `"scythians"`, `"bakhmut"`, `"mammoth"`, `"ognivo"`, `"strike"`), instantly answering questions and navigating to the relevant era.
 
-### 📜 6. Editorial Manifesto & Scientific Methodology (`/about`)
+### 📜 8. Editorial Manifesto & Scientific Methodology (`/about`)
 - Longread manifesto: *“Do not narrate history — let the visitor enter it”* (12,000 years of regional continuity without breaks or ideological tropes).
 - Four tiers of scientific certainty (🟢 *Known*, 🟡 *Inferred*, 🟠 *Reconstruction*, ⚪ *Unknown*).
 - Acoustic architecture decoding the descending D Dorian Donets theme (**D–C–A–G–D**).
