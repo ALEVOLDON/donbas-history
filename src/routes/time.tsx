@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { CloudSun, Moon, Sun, Sunrise, Sunset } from "lucide-react";
 import { useEra } from "@/data/use-era";
 import { FactList } from "@/components/certainty";
 import { SourcesBlock } from "@/components/sources-block";
@@ -11,6 +12,14 @@ import { useT } from "@/i18n";
 
 export const Route = createFileRoute("/time")({ component: TimePage });
 
+const PHASE_ICONS: Record<string, typeof Sun> = {
+  dawn: Sunrise,
+  morning: CloudSun,
+  day: Sun,
+  evening: Sunset,
+  night: Moon,
+};
+
 function TimePage() {
   const era = useEra();
   const t = useT();
@@ -19,6 +28,7 @@ function TimePage() {
     setPhase(era.dayPhases[2]?.id ?? era.dayPhases[0]?.id ?? "day");
   }, [era.id]);
   const current = era.dayPhases.find((p) => p.id === phase) ?? era.dayPhases[0];
+  const currentGrade = current?.grade || current?.id || phase;
 
   return (
     <div>
@@ -43,46 +53,107 @@ function TimePage() {
       </div>
 
       <section className="relative min-h-[85vh] overflow-hidden">
+        {/* Base Era Image with smooth filter transition */}
         <img
-          key={`${era.id}-${current?.id}`}
+          key={`${era.id}-${current?.image}`}
           src={current?.image}
           alt={current?.title}
           className={cn(
             "absolute inset-0 h-full w-full object-cover era-hero",
-            current?.grade && `grade-${current.grade}`,
+            currentGrade && `grade-${currentGrade}`,
           )}
         />
-        <div className="absolute inset-0 scrim-hero" />
+
+        {/* Dynamic atmospheric lighting layer based on time of day */}
+        <div
+          className={cn(
+            "absolute inset-0 transition-opacity duration-700 pointer-events-none",
+            currentGrade === "dawn" && "scrim-time-dawn opacity-90",
+            currentGrade === "morning" && "scrim-time-morning opacity-85",
+            currentGrade === "day" && "scrim-time-day opacity-75",
+            currentGrade === "evening" && "scrim-time-evening opacity-95",
+            currentGrade === "night" && "scrim-time-night opacity-95",
+          )}
+        />
+
+        {/* Night sky celestial stars */}
+        <div
+          className={cn(
+            "absolute inset-0 night-stars transition-opacity duration-700 pointer-events-none",
+            currentGrade === "night" ? "opacity-75" : "opacity-0",
+          )}
+        />
+
+        {/* Night campfire / settlement hearth warmth */}
+        <div
+          className={cn(
+            "absolute inset-0 night-hearth-glow transition-opacity duration-700 pointer-events-none",
+            currentGrade === "night" ? "opacity-90" : "opacity-0",
+          )}
+        />
+
+        {/* Base contrast scrim for text legibility */}
+        <div className="absolute inset-0 scrim-hero pointer-events-none" />
+
         <div className="relative z-10 flex min-h-[85vh] flex-col justify-end page-pad pb-16">
-          <p className="text-sm text-parchment/75">
-            {t.oneDayLabel} · {era.date}
-          </p>
-          <h2 className="display mt-3 text-5xl text-parchment md:text-7xl">{current?.name}</h2>
-          <p className="mt-2 text-xl text-muted">{current?.title}</p>
-          {current?.beats.length ? (
-            <p className="mt-6 max-w-xl text-sm leading-relaxed text-parchment/80">
-              {current.beats.join(" · ")}
-            </p>
-          ) : null}
-          <div className="mt-10 flex flex-wrap gap-5" role="tablist" aria-label={t.hoursOfDay}>
-            {era.dayPhases.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                role="tab"
-                aria-selected={phase === p.id}
-                onClick={() => setPhase(p.id)}
-                className={cn(
-                  "h-11 border-b text-sm tracking-wide",
-                  phase === p.id
-                    ? "border-accent text-parchment"
-                    : "border-transparent text-muted hover:text-parchment",
-                )}
-              >
-                {p.name}
-              </button>
-            ))}
+          <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-parchment/80 font-medium">
+            <span className="inline-block size-2 rounded-full bg-accent animate-pulse" />
+            <span>{t.oneDayLabel} · {era.date}</span>
+            <span className="text-muted">/</span>
+            <span className="text-accent">{current?.name}</span>
           </div>
+
+          <h2 className="display mt-3 text-5xl text-parchment md:text-7xl">{current?.name}</h2>
+          <p className="mt-2 text-xl text-muted font-medium">{current?.title}</p>
+
+          {current?.beats.length ? (
+            <div className="mt-5 flex flex-wrap items-center gap-2 max-w-2xl">
+              {current.beats.map((beat, idx) => (
+                <span
+                  key={idx}
+                  className="inline-flex items-center px-3 py-1 rounded-md text-xs bg-card/85 border border-border/70 text-parchment/90 backdrop-blur-sm shadow-sm"
+                >
+                  {beat}
+                </span>
+              ))}
+            </div>
+          ) : null}
+
+          {/* Interactive time-of-day tabs */}
+          <div
+            className="mt-8 flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-card/80 backdrop-blur-md border border-border/80 w-fit max-w-full shadow-lg"
+            role="tablist"
+            aria-label={t.hoursOfDay}
+          >
+            {era.dayPhases.map((p) => {
+              const Icon = PHASE_ICONS[p.id] || Sun;
+              const isSelected = phase === p.id;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setPhase(p.id)}
+                  className={cn(
+                    "inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl transition-all duration-300",
+                    isSelected
+                      ? "bg-accent/25 text-parchment border border-accent/70 shadow-md shadow-accent/15 scale-[1.02]"
+                      : "text-muted hover:text-parchment hover:bg-raised/60 border border-transparent",
+                  )}
+                >
+                  <Icon
+                    className={cn(
+                      "size-4 shrink-0 transition-colors",
+                      isSelected ? "text-accent" : "text-subtle",
+                    )}
+                  />
+                  <span>{p.name}</span>
+                </button>
+              );
+            })}
+          </div>
+
           <div className="mt-8">
             <Link to="/world">
               <Button variant="ghost">{t.backToSettlement}</Button>
