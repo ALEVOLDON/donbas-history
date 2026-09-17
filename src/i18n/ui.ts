@@ -127,6 +127,18 @@ export type UiDict = {
   guideClose: string;
   guidePlaceholder: string;
   guideGreeting: (title: string, date: string, period: string) => string;
+  guideMicStart: string;
+  guideMicStop: string;
+  guideListening: string;
+  guideVoiceToggle: string;
+  guideApiKeyTitle: string;
+  guideApiKeyDesc: string;
+  guideApiKeyPlaceholder: string;
+  guideApiKeySave: string;
+  guideApiKeyClear: string;
+  guideModeOffline: string;
+  guideModeGemini: string;
+  guideFreeHint: string;
   timelineAria: string;
   swipeHint: string;
   prevEra: string;
@@ -302,12 +314,24 @@ const ru: UiDict = {
   volume: "Громкость",
   closeMusic: "Закрыть музыку",
   eraMusic: "Музыка эпохи",
-  guideTitle: "Справочник эпохи",
-  guideOpen: "Открыть справочник",
-  guideClose: "Закрыть справочник",
-  guidePlaceholder: "Как выглядел обычный день…",
+  guideTitle: "Голосовой AI-гид эпохи",
+  guideOpen: "Открыть гида",
+  guideClose: "Закрыть гида",
+  guidePlaceholder: "Спросите голосом или текстом…",
   guideGreeting: (title, date, period) =>
-    `Сейчас открыт эпизод «${title} · ${date}». ${period}. Это справочник по досье, не живой историк и не нейросеть. Спросите про день, одежду, язык. Если в досье нет — так и скажу.`,
+    `Приветствую! Открыта эпоха «${title} · ${date}». ${period}. Вы можете спросить меня голосом о быте, одежде, памятниках или попросить переключить эпоху.`,
+  guideMicStart: "Включить микрофон (голос)",
+  guideMicStop: "Остановить запись",
+  guideListening: "Слушаю вас… говорите",
+  guideVoiceToggle: "Озвучивание ответов голосом",
+  guideApiKeyTitle: "Подключение Gemini (Free)",
+  guideApiKeyDesc: "Для безграничных умных ответов укажите бесплатный API-ключ Google AI Studio. Он сохраняется только в вашем браузере.",
+  guideApiKeyPlaceholder: "Вставьте AIzaSy... ключ",
+  guideApiKeySave: "Сохранить ключ",
+  guideApiKeyClear: "Сбросить",
+  guideModeOffline: "Автономный режим (локальная база)",
+  guideModeGemini: "Gemini 2.0 Flash (Free Tier)",
+  guideFreeHint: "Получить бесплатный ключ на aistudio.google.com",
   timelineAria: "Временная шкала",
   swipeHint: "Свайп для смены эпохи",
   prevEra: "Предыдущая эпоха",
@@ -503,12 +527,24 @@ const en: UiDict = {
   volume: "Volume",
   closeMusic: "Close music",
   eraMusic: "Music of the era",
-  guideTitle: "Era dossier",
-  guideOpen: "Open the dossier",
-  guideClose: "Close the dossier",
-  guidePlaceholder: "What did an ordinary day look like…",
+  guideTitle: "Voice AI Era Guide",
+  guideOpen: "Open AI guide",
+  guideClose: "Close AI guide",
+  guidePlaceholder: "Ask by voice or text…",
   guideGreeting: (title, date, period) =>
-    `The episode “${title} · ${date}” is open. ${period}. This is a dossier lookup, not a living historian and not a neural net. Ask about the day, clothing, language. If the dossier has nothing, I will say so.`,
+    `Welcome! The era “${title} · ${date}” is open. ${period}. You can ask questions with your voice, explore clothing or artifacts, or command me to switch eras.`,
+  guideMicStart: "Turn on microphone (voice)",
+  guideMicStop: "Stop recording",
+  guideListening: "Listening to you… speak now",
+  guideVoiceToggle: "Spoken voice answers",
+  guideApiKeyTitle: "Connect Gemini (Free)",
+  guideApiKeyDesc: "For rich AI responses, enter your free Google AI Studio API key. It is kept securely in your local browser only.",
+  guideApiKeyPlaceholder: "Paste AIzaSy... key",
+  guideApiKeySave: "Save key",
+  guideApiKeyClear: "Reset",
+  guideModeOffline: "Offline mode (local database)",
+  guideModeGemini: "Gemini 2.0 Flash (Free Tier)",
+  guideFreeHint: "Get free key at aistudio.google.com",
   timelineAria: "Timeline",
   swipeHint: "Swipe to change era",
   prevEra: "Previous era",

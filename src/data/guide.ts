@@ -1,8 +1,235 @@
 import { answerGuideEn } from "@/i18n/guide-en";
 import { getUi, type Locale } from "@/i18n";
 import type { Era } from "./types";
+import { getEra } from "./eras";
+import type { GuideAction } from "@/lib/ai/gemini";
 
-export type GuideMessage = { role: "user" | "guide"; text: string };
+export type GuideMessage = {
+  role: "user" | "guide";
+  text: string;
+  actions?: GuideAction[];
+};
+
+export function findEraFromQuery(query: string): string | null {
+  const q = query.toLowerCase();
+
+  // 1. Palaeolithic (~10000 BCE)
+  if (
+    q.includes("палеолит") ||
+    q.includes("амвросиевк") ||
+    q.includes("бизон") ||
+    q.includes("10.000") ||
+    q.includes("10 000") ||
+    q.includes("10000") ||
+    q.includes("10 тыс") ||
+    q.includes("десять тысяч") ||
+    q.includes("самую первую") ||
+    q.includes("самой первой") ||
+    q.includes("первую эпоху") ||
+    q.includes("первая эпоха") ||
+    q.includes("самая древняя") ||
+    q.includes("древнейш") ||
+    q.includes("каменный век") ||
+    q.includes("paleo")
+  ) {
+    return "paleo";
+  }
+
+  // 2. Neolithic (~5000 BCE)
+  if (
+    q.includes("неолит") ||
+    q.includes("мариупольск") ||
+    q.includes("5000") ||
+    q.includes("5.000") ||
+    q.includes("5 000") ||
+    q.includes("пять тысяч") ||
+    q.includes("вторая эпоха") ||
+    q.includes("вторую эпоху") ||
+    q.includes("керамик") ||
+    q.includes("глинян") ||
+    q.includes("neo")
+  ) {
+    return "neo";
+  }
+
+  // 3. Bronze Age (~2000 BCE)
+  if (
+    q.includes("бронз") ||
+    q.includes("срубн") ||
+    q.includes("2000 до") ||
+    q.includes("2.000 до") ||
+    q.includes("2 000 до") ||
+    q.includes("две тысячи") ||
+    q.includes("бахмут мед") ||
+    q.includes("рудник") ||
+    q.includes("шахт мед") ||
+    q.includes("bronze")
+  ) {
+    return "bronze";
+  }
+
+  // 4. Scythians (~800 BCE)
+  if (
+    q.includes("скиф") ||
+    q.includes("scyth") ||
+    q.includes("800 до") ||
+    q.includes("железный век") ||
+    q.includes("пекторал") ||
+    q.includes("акинак") ||
+    q.includes("курган")
+  ) {
+    return "scythian";
+  }
+
+  // 5. Great Migration (~500 CE)
+  if (
+    q.includes("переселен") ||
+    q.includes("гунн") ||
+    q.includes("пеньков") ||
+    (q.includes("500") && !q.includes("5000")) ||
+    q.includes("пятьсот")
+  ) {
+    return "migration";
+  }
+
+  // 6. Saltovo-Mayaki (~800 CE)
+  if (
+    q.includes("салтов") ||
+    q.includes("хазар") ||
+    q.includes("алан") ||
+    q.includes("маяцк") ||
+    q.includes("царин") ||
+    (q.includes("800") && !q.includes("до") && !q.includes("bce"))
+  ) {
+    return "era-800";
+  }
+
+  // 7. Cumans / Polovtsians (~1200)
+  if (
+    q.includes("полов") ||
+    q.includes("куман") ||
+    q.includes("1200") ||
+    q.includes("тысяча двести") ||
+    q.includes("игор") ||
+    q.includes("слово о полку") ||
+    q.includes("каял") ||
+    q.includes("баб")
+  ) {
+    return "cuman";
+  }
+
+  // 8. Frontier (~1500)
+  if (
+    q.includes("дикое поле") ||
+    q.includes("сторож") ||
+    q.includes("1500") ||
+    q.includes("тысяча пятьсот") ||
+    q.includes("погранич") ||
+    q.includes("засеч") ||
+    q.includes("frontier")
+  ) {
+    return "frontier";
+  }
+
+  // 9. Cossack Donbas (~1700)
+  if (
+    q.includes("казак") ||
+    q.includes("солевар") ||
+    q.includes("кальмиус") ||
+    q.includes("1700") ||
+    q.includes("тысяча семьсот")
+  ) {
+    return "cossack";
+  }
+
+  // 10. Geological Surveys (~1800)
+  if (
+    q.includes("1800") ||
+    q.includes("тысяча восемьсот") ||
+    q.includes("геолог") ||
+    q.includes("разведк")
+  ) {
+    return "industry";
+  }
+
+  // 11. Yuzovka & Industry (~1900)
+  if (
+    q.includes("юзовк") ||
+    q.includes("хьюз") ||
+    (q.includes("1900") && !q.includes("1950")) ||
+    q.includes("шахт") ||
+    q.includes("завод") ||
+    q.includes("металлург")
+  ) {
+    return "donbass";
+  }
+
+  // 12. Industrial Soviet Donbas (1900–1950)
+  if (
+    q.includes("стаханов") ||
+    q.includes("советск") ||
+    q.includes("ссср") ||
+    q.includes("1950") ||
+    q.includes("пятилетк")
+  ) {
+    return "industrial-xx";
+  }
+
+  // 13. Turn of Millennium (2000–2020)
+  if (
+    q.includes("2000") ||
+    q.includes("2010") ||
+    q.includes("2020") ||
+    q.includes("рубеж")
+  ) {
+    return "xxi";
+  }
+
+  // 14. Today
+  if (
+    q.includes("сегодня") ||
+    q.includes("сейчас") ||
+    q.includes("наши дни") ||
+    q.includes("современн") ||
+    q.includes("последняя эпоха") ||
+    q.includes("today")
+  ) {
+    return "today";
+  }
+
+  return null;
+}
+
+export function detectOfflineActions(question: string, locale: Locale = "ru"): GuideAction[] {
+  const q = question.toLowerCase();
+  const actions: GuideAction[] = [];
+
+  // Sections
+  if (q.includes("карт") || q.includes("map") || q.includes("где наход")) {
+    actions.push({ type: "navigate_section", section: "map", label: locale === "en" ? "Map" : "Карта" });
+  } else if (q.includes("костюм") || q.includes("одежд") || q.includes("cloth") || q.includes("наряд")) {
+    actions.push({ type: "navigate_section", section: "clothing", label: locale === "en" ? "Clothing" : "Костюмы" });
+  } else if (q.includes("звук") || q.includes("голос") || q.includes("язык") || q.includes("voice") || q.includes("speech")) {
+    actions.push({ type: "navigate_section", section: "voices", label: locale === "en" ? "Voices" : "Голоса эпохи" });
+  } else if (q.includes("артефакт") || q.includes("витрин") || q.includes("находк") || q.includes("artifact")) {
+    actions.push({ type: "navigate_section", section: "artifacts", label: locale === "en" ? "Artifacts" : "Артефакты" });
+  } else if (q.includes("о проекте") || q.includes("манифест") || q.includes("about")) {
+    actions.push({ type: "navigate_section", section: "about", label: locale === "en" ? "About" : "О проекте" });
+  }
+
+  // Target era detection
+  const targetEraId = findEraFromQuery(q);
+  if (targetEraId) {
+    const eraObj = getEra(targetEraId);
+    actions.push({
+      type: "switch_era",
+      targetId: targetEraId,
+      label: `${eraObj.title} (${eraObj.date})`,
+    });
+  }
+
+  return actions;
+}
 
 export function guidePrompts(era: Era, locale: Locale = "ru"): string[] {
   const site = era.sites[0]?.name;
@@ -62,6 +289,21 @@ export function answerGuide(question: string, era?: Era, locale: Locale = "ru"):
   const date = era?.date ?? "~800 н.э.";
   const title = era?.title ?? "Северский Донец";
   const t = getUi("ru");
+
+  // 0a. Conversational / meta check
+  if (includesAny(q, ["ты слыш", "слышал", "слышишь", "понимаешь", "ты тут", "почему ты", "кто ты", "ты робот", "ты человек", "ответь"])) {
+    return "Да, я вас отлично слышу! Я ваш интерактивный экскурсовод. Прошу прощения, если не сразу понял вопрос: сейчас мы работаем в автономном режиме. Спросите меня о любой из 14 эпох (например: «Переключи на самую первую эпоху 10 000 до н.э.» или «Покажи скифов»), спросите про одежду, еду, рацион или нажмите на иконку ключа 🔑 вверху, чтобы подключить Gemini 2.0 Flash для живого свободного разговора!";
+  }
+
+  // 0b. Target era switch check (when user asks about another era)
+  const targetEraId = findEraFromQuery(q);
+  if (targetEraId && (!era || era.id !== targetEraId)) {
+    const target = getEra(targetEraId);
+    const sites = target.sites.map((s) => s.name).join(", ");
+    const artifacts = target.artifacts.map((a) => a.name).join(", ");
+    const people = target.people.map((p) => `${p.name} (${p.role})`).join(", ");
+    return `Переключаю вас на эпоху «${target.title} · ${target.date}» (${target.period}). ${target.description} Ключевые памятники: ${sites}. Главные находки слоя: ${artifacts}.${people ? ` Реконструированные персонажи: ${people}.` : ""}`;
+  }
 
   // 0. About Project questions
   if (includesAny(q, ["о проекте", "как устроен", "цифров", "музей", "мисси", "зачем этот сайт", "манифест"])) {
